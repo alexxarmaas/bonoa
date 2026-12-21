@@ -74,7 +74,8 @@ function QrContent() {
         <div className="mb-6 grid h-14 w-14 place-items-center rounded-2xl border border-orange-400/20 bg-orange-400/10 text-orange-300"><MdQrCode2 size={28} /></div>
         <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-orange-300">Bonoa ID</p>
         <h1 className="mt-3 text-3xl font-black tracking-[-0.045em] text-white">Tu wallet, en un gesto.</h1>
-        <p className="mt-3 max-w-sm text-sm leading-6 text-zinc-500">Muéstralo al establecimiento para identificar tu wallet y aplicar el bono correspondiente.</p>
+        <p className="mt-3 max-w-sm text-sm leading-6 text-zinc-300">Este QR identifica tu wallet. Por sí solo no da derecho a descuentos. El comercio comprobará tus bonos y promociones.</p>
+        <Link className="mt-2 text-xs font-bold text-orange-200 underline" href="/profile#descuentos">Vincular cuenta de Tramassso</Link>
 
         <div className="mt-8">
           {loading ? <div className="h-[280px] w-[280px] animate-pulse rounded-[2rem] border border-white/10 bg-white/5" /> : payload ? <WalletQr value={payload} /> : <div className="grid h-[280px] w-[280px] place-items-center rounded-[2rem] border border-red-400/15 bg-red-400/5 p-8 text-sm text-red-200">{error}</div>}

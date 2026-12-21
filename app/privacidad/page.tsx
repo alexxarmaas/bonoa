@@ -39,6 +39,7 @@ export default function PrivacyPage() {
 
       <section>
         <h2>Qué ve cada negocio</h2>
+        <p>Si eliges vincular Tramassso, Bonoa guarda tu identificador y nombre de usuario de esa plataforma. Al leer tu QR, cada tienda puede comprobar si tienes una cuenta vinculada y si ha autorizado tu descuento. Desvincular desde Perfil elimina el vínculo y las autorizaciones de todas las tiendas.</p>
         <p>Un comercio accede únicamente a la información necesaria para gestionar tu relación con ese comercio: tu identificador Bonoa, actividad, progreso, bonos, premios y operaciones relacionadas con su propio negocio. No obtiene automáticamente tu actividad en otros comercios.</p>
       </section>
 

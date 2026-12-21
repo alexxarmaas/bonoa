@@ -1,9 +1,10 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { TramasssoDiscount } from "@/components/business/TramasssoDiscount";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { MdAddCard, MdArrowBack, MdCancel, MdCheckCircle, MdClose, MdDoneAll, MdPointOfSale, MdQrCode2, MdRemoveCircleOutline, MdStorefront } from "react-icons/md";
+import { MdAddCard, MdArrowBack, MdCancel, MdClose, MdDoneAll, MdPointOfSale, MdQrCode2, MdRemoveCircleOutline, MdStorefront } from "react-icons/md";
 import AuthGuard from "@/components/auth/AuthGuard";
 import { useAuth } from "@/components/auth/AuthProvider";
 import QrScanner from "@/components/business/QrScanner";
@@ -284,7 +285,8 @@ function ScanContent() {
           ) : (
             <div className="space-y-5">
               <div className="bonoa-card rounded-[1.6rem] p-5">
-                <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-300">Wallet detectada</p><p className="mt-2 text-lg font-black text-white">{shortWallet}</p></div><div className="flex flex-wrap items-center gap-2"><span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-300"><MdCheckCircle size={14} /> válida</span><button type="button" onClick={resetWallet} disabled={busyId !== null} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[10px] font-bold text-zinc-400 disabled:opacity-40"><MdClose size={14} /> Terminar cliente</button></div></div>
+                <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-300">Wallet detectada</p><p className="mt-2 text-lg font-black text-white">{shortWallet}</p></div><div className="flex flex-wrap items-center gap-2"><span className="inline-flex items-center gap-1.5 rounded-full border border-sky-400/20 bg-sky-400/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-sky-300"><MdQrCode2 size={14} /> QR leído</span><button type="button" onClick={resetWallet} disabled={busyId !== null} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[10px] font-bold text-zinc-400 disabled:opacity-40"><MdClose size={14} /> Terminar cliente</button></div></div>
+                <TramasssoDiscount key={businessId + qr.token + qr.version} shop={businessId} qr={qr} />
               </div>
 
               <section className="bonoa-card rounded-[1.6rem] p-5">
@@ -304,7 +306,7 @@ function ScanContent() {
                       </article>
                     );
                   })}
-                  {!passes.length ? <div className="rounded-[1.5rem] border border-dashed border-white/10 p-7 text-center"><p className="text-sm font-bold text-white">Cliente nuevo para este negocio</p><p className="mt-2 text-xs text-zinc-600">Todavía no tiene bonos aquí. Puedes asignarle uno desde el bloque superior.</p></div> : null}
+                  {!passes.length ? <div className="rounded-[1.5rem] border border-dashed border-white/10 p-7 text-center"><p className="text-sm font-bold text-white">Sin bonos en este negocio</p><p className="mt-2 text-xs text-zinc-600">No hay ningún bono que canjear en esta tienda.</p></div> : null}
                 </div>
               </section>
             </div>

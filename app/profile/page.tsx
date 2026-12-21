@@ -1,5 +1,6 @@
 "use client";
 
+import TramasssoLink from "@/components/TramasssoLink";
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -113,6 +114,7 @@ function ProfileContent() {
         </div>
       </section>
 
+      {user && <TramasssoLink key={user.id} userId={user.id} />}
       <AccountPrivacyPanel />
     </main>
   );

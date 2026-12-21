@@ -67,7 +67,7 @@ export default function ClubJoinRequests({ userId, onApproved, dark = false }: P
         <MdStorefront size={20} className={dark ? "text-orange-300" : "text-[#2563eb]"} />
         <h2 className="text-base font-black">Solicitudes de alta en clubes</h2>
       </div>
-      {requests.length ? <p className={`mt-2 text-xs leading-5 ${dark ? "text-zinc-400" : "text-[#64748b]"}`}>Un comercio ha escaneado tu QR. Tú decides si quieres unirte a su club: escanearte no implica aceptar automáticamente.</p> : null}
+      {requests.length ? <p className={`mt-2 text-xs leading-5 ${dark ? "text-zinc-400" : "text-[#64748b]"}`}>Un comercio ha escaneado tu QR. Tú decides si te unes al club. El alta por sí sola no da derecho a descuentos.</p> : null}
       <div className="mt-4 space-y-3">
         {requests.map((request) => (
           <div key={request.request_id} className={`rounded-2xl border p-4 ${dark ? "border-white/10 bg-black/20" : "border-[#e2e8f0] bg-[#f8fbff]"}`}>
