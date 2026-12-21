@@ -94,7 +94,8 @@ export default function MembershipCard({ membership, rules }: { membership: Wall
           <span className="shrink-0 rounded-full border border-white/25 bg-white/15 px-3 py-1.5 text-[9px] font-black uppercase tracking-wider backdrop-blur-sm"><MdWorkspacePremium className="mr-1 inline" size={13} />{badge}</span>
         </div>
         <div className="mt-12">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/70">Tu carnet de socio</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/70">Carnet de fidelización</p>
+          <p className="mt-1 text-xs font-semibold leading-5 text-white">Este carnet por sí solo no da derecho a descuentos.</p>
           {primaryRule ? (
             <>
               <div className="mt-2 flex items-end justify-between gap-2">

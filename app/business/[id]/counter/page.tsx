@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { TramasssoApprovals } from "@/components/business/TramasssoDiscount";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { QRCodeSVG } from "qrcode.react";
@@ -18,6 +19,7 @@ function CounterContent() {
   const [business, setBusiness] = useState<PilotBusiness | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [manager, setManager] = useState(false);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -27,6 +29,7 @@ function CounterContent() {
       .then(([access, currentBusiness]) => {
         if (!active) return;
         if (!access) throw new Error("No tienes acceso a este negocio.");
+        setManager(access.role === "owner" || access.role === "manager");
         setBusiness(currentBusiness);
       })
       .catch((cause) => { if (active) setError(friendlyError(cause, "No hemos podido abrir el modo mostrador.")); })
@@ -71,6 +74,7 @@ function CounterContent() {
         </div>
         <button type="button" onClick={() => void toggleFullscreen()} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2.5 text-xs font-bold text-zinc-300"><MdFullscreen size={19} /> Pantalla completa</button>
       </header>
+      {manager && <TramasssoApprovals key={businessId} shop={businessId} />}
 
       {error ? <div className="mt-5 rounded-2xl border border-red-400/15 bg-red-400/5 p-4 text-xs text-red-200">{error}</div> : null}
 

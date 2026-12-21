@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
+import { TramasssoDiscount } from "@/components/business/TramasssoDiscount";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { MdArrowBack, MdArrowForward, MdCheckCircle, MdClose, MdDoneAll, MdEuro, MdLocalActivity, MdPointOfSale, MdQrCode2, MdRefresh, MdShoppingBag, MdStar, MdStyle } from "react-icons/md";
@@ -175,6 +176,7 @@ function EngageContent() {
         {!qr ? <div className="grid min-h-[30rem] place-items-center rounded-[2rem] border border-dashed border-white/10 p-8 text-center"><div><MdQrCode2 size={42} className="mx-auto text-zinc-700" /><p className="mt-4 text-sm font-bold text-white">Listo para el siguiente cliente</p><p className="mt-2 max-w-sm text-xs leading-5 text-zinc-600">Escanea su QR universal para abrir su contexto en {access.business.name}.</p></div></div> : <div className="space-y-4">
           <div className="bonoa-card rounded-[1.6rem] p-5">
             <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-300">Cliente detectado</p><p className="mt-2 font-mono text-lg font-black text-white">{snapshot?.customer_code ?? (snapshotLoading || joinStatus === "checking" ? "Comprobando cliente…" : "Nuevo cliente")}</p>{snapshot ? <p className="mt-1 text-[10px] text-zinc-500">{snapshot.purchases} compras · {snapshot.visits} visitas · {snapshot.rewards_earned} premios</p> : !snapshotLoading ? <p className="mt-1 text-[10px] text-zinc-500">Para incorporarse al club, el cliente debe aceptar la invitación desde su wallet.</p> : null}</div><div className="flex gap-2"><span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-300"><MdCheckCircle size={14} /> QR válido</span><button type="button" onClick={resetCustomer} disabled={Boolean(busy)} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[10px] font-bold text-zinc-400 disabled:opacity-40"><MdClose size={14} /> Terminar</button></div></div>
+            <TramasssoDiscount key={businessId + qr.token + qr.version} shop={businessId} qr={qr} />
             {snapshot ? <Link href={`/business/${businessId}/customers/${snapshot.wallet_id}`} className="mt-4 inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.14em] text-orange-200">Abrir ficha completa <MdArrowForward size={15} /></Link> : null}
           </div>
 
