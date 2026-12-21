@@ -1,2 +1,6 @@
 [functions.register-with-email]
 verify_jwt = false
+
+[functions.link-tramassso]
+# Verify the caller via Supabase Auth /user, including asymmetric signing keys.
+verify_jwt = false

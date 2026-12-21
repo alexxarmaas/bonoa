@@ -164,6 +164,7 @@ export default function PublicBusinessCatalogPage() {
               <div className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[10px] font-black uppercase tracking-[.16em]" style={{ borderColor: `${accent}35`, color: accent }}><MdWorkspacePremium size={16} /> {club?.membership_badge_label || "MIEMBRO"}</div>
               <h2 className="mt-4 text-3xl font-black tracking-[-.035em] text-[#0f172a] sm:text-4xl">{clubName}</h2>
               <p className="mt-3 max-w-xl text-sm leading-7 text-[#64748b]">{clubMessage}</p>
+              <p className="mt-2 text-sm font-semibold leading-5 text-slate-700">Unirte al club no te da un descuento automático. Consulta las condiciones de cada promoción.</p>
 
               <div className="mt-6 flex flex-wrap gap-3">
                 {joined ? (
